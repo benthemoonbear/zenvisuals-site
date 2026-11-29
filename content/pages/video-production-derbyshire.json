@@ -4,7 +4,7 @@
   "nav_label": "Video production",
   "seo_title": "Video Production Derbyshire | Promo & Brand Films | Zen Visuals",
   "seo_description": "Promo, brand and product films for Derbyshire businesses, from a detailing studio to an artist's workshop. Belper-based, working UK-wide. Get a quote.",
-  "eyebrow": "Commercial & adverts",
+  "eyebrow": "Business & commercial",
   "h1": "Video production in Derbyshire",
   "hero_image": "/media/photos/biffs-beetle-detail.jpg",
   "hero_alt": "Workshop light reflected along the curve of a classic car",
@@ -54,6 +54,100 @@
     {
       "question": "Can you provide photos as well as video?",
       "answer": "Yes. We offer product photography and stills alongside films, so your website and social media have matching images."
+    }
+  ],
+  "showreel": {
+    "video": "/media/films/business-showreel.mp4",
+    "poster": "/media/photos/business-showreel-poster.jpg",
+    "caption": "Showreel: Biff’s Detailing, Katie Jobling Art, The Thermal Heat Company and Stanton"
+  },
+  "services_title": "What we make for businesses",
+  "services": [
+    {
+      "title": "Brand films",
+      "text": "A one to three minute film that shows who you are, how you work and why people choose you. The film for your homepage, your pitch decks and every new customer.",
+      "for": "Like our films for Katie Jobling Art and Stanton"
+    },
+    {
+      "title": "Adverts and promo films",
+      "text": "Short, striking films built around one product, launch or offer, made to stop people scrolling and make them act.",
+      "for": "Like our film for Biff’s Detailing"
+    },
+    {
+      "title": "Social media content",
+      "text": "Vertical and square clips for Instagram, TikTok, Facebook and LinkedIn, cut from the same shoot so you have weeks of posts from one day."
+    },
+    {
+      "title": "Customer and explainer films",
+      "text": "Films that answer the questions your customers always ask, so your team spends less time explaining and new customers arrive ready to go.",
+      "for": "Like our film for The Thermal Heat Company"
+    },
+    {
+      "title": "Event coverage",
+      "text": "Launches, open days, awards and conferences, captured as a highlights film and photographs you can share while people are still talking about it."
+    },
+    {
+      "title": "Photography",
+      "text": "Products, team portraits and your workplace, shot to match your films so your website and social media look like one brand."
+    }
+  ],
+  "packages_title": "Ways to work with us",
+  "packages_intro": "Every brief is different, so we quote per project. These are the three ways businesses most often start with us. Tell us what you need and we will shape it around you.",
+  "packages": [
+    {
+      "name": "Social content day",
+      "need": "Social media content",
+      "summary": "A half-day shoot that keeps your social media busy for weeks.",
+      "includes": [
+        "Half-day shoot at your premises",
+        "Short vertical clips for social media",
+        "Captions and subtitles added",
+        "A set of edited photographs"
+      ]
+    },
+    {
+      "name": "Brand film",
+      "need": "Brand film",
+      "highlight": true,
+      "summary": "One film that tells your story, plus cut-downs for everywhere else.",
+      "includes": [
+        "Planning call and shot list",
+        "A full day of filming",
+        "A one to three minute brand film",
+        "Short cut-downs for social and adverts",
+        "Licensed music and colour grading"
+      ]
+    },
+    {
+      "name": "Campaign",
+      "need": "Advert or promo film",
+      "summary": "For launches and bigger pushes: films, adverts and photography together.",
+      "includes": [
+        "Concept, script and planning",
+        "Filming across days or locations",
+        "A main film plus adverts in every format",
+        "Photography from the same shoot",
+        "Ongoing content if you want it"
+      ]
+    }
+  ],
+  "process_title": "How it works",
+  "process": [
+    {
+      "title": "A quick call",
+      "text": "Tell us about your business, who you want to reach and where the film will be seen. No cost and no commitment."
+    },
+    {
+      "title": "A clear plan",
+      "text": "We send ideas, a shot list and a fixed quote, and agree the shoot date and what you will receive before anything starts."
+    },
+    {
+      "title": "The shoot",
+      "text": "Just the two of us, kept small and calm so your team can keep working while we film."
+    },
+    {
+      "title": "Edit and delivery",
+      "text": "You see a first cut, tell us what to change, then get final files sized for your website, social media and adverts."
     }
   ]
 }

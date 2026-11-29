@@ -295,7 +295,7 @@ const webpOf = (src, w = 1600) => {
 };
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&display=swap';
 
-const head = ({ title, description, url, image, graph, preload, ogType = 'website', video = null }) => `<!doctype html>
+const head = ({ title, description, url, image, graph, preload, ogType = 'website', video = null, noRibbon = false }) => `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -333,7 +333,7 @@ ${ldScript(graph)}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-${ribbon()}
+${noRibbon ? '' : ribbon()}
 `;
 
 // base = '' on the homepage (links jump within the page) and '/' elsewhere.
@@ -476,13 +476,34 @@ const faqBlock = (title, items) => `<section class="faq" id="faq" aria-labelledb
 </section>
 `;
 
-const contactAndFooter = (enquiryDefault = '') => `<section class="contact" id="contact" aria-labelledby="contact-title">
+const bizForm = () => `<form class="contact-form" name="business-enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-reveal>
+      <input type="hidden" name="form-name" value="business-enquiry">
+      <p class="hidden-field"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field-row">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Business<input type="text" name="company" autocomplete="organization"></label>
+      </div>
+      <div class="field-row">
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <div class="field-row">
+        <label>What do you need?<select name="need">${['Brand film', 'Advert or promo film', 'Social media content', 'Customer or explainer film', 'Event coverage', 'Photography', 'Not sure yet'].map((t) => `<option>${t}</option>`).join('')}</select></label>
+        <label>When by?<select name="timescale">${['Not fixed', 'Within a month', '1–3 months', '3+ months'].map((t) => `<option>${t}</option>`).join('')}</select></label>
+      </div>
+      <label>Rough budget (optional)<select name="budget">${['Not sure yet', 'Under £1,000', '£1,000–£2,500', '£2,500–£5,000', '£5,000+'].map((t) => `<option>${t}</option>`).join('')}</select></label>
+      <label>Tell us about the project<textarea name="message" rows="4" required placeholder="What you do, who it's for, and where it will be seen"></textarea></label>
+      <button type="submit" class="btn btn-light">Ask for a quote</button>
+      <p class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>`;
+
+const contactAndFooter = (enquiryDefault = '', business = false) => `<section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-top">
     <h2 class="h-display contact-title" id="contact-title">${esc(c.title)} <em data-type>${esc(c.title_emphasis)}</em></h2>
     <div class="contact-intro" data-reveal>
-      <p>Tell us your date, your venue and what you have in mind. Weddings, adverts, promo films and events.</p>
+      <p>${business ? 'Tell us about your business and what you need, and we’ll come back to you with ideas and a quote.' : 'Tell us your date, your venue and what you have in mind. Weddings, adverts, promo films and events.'}</p>
     </div>
-    <form class="contact-form" name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-reveal>
+    ${business ? bizForm() : `<form class="contact-form" name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-reveal>
       <input type="hidden" name="form-name" value="enquiry">
       <p class="hidden-field"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
       <div class="field-row">
@@ -504,7 +525,7 @@ const contactAndFooter = (enquiryDefault = '') => `<section class="contact" id="
       <label>Message<textarea name="message" rows="4" required></textarea></label>
       <button type="submit" class="btn btn-light">Send enquiry</button>
       <p class="form-status" role="status" aria-live="polite" hidden></p>
-    </form>
+    </form>`}
   </div>
   <a class="contact-email" href="mailto:${esc(c.email)}" data-reveal>${esc(c.email).replace('@', '@<wbr>')}</a>
   <div class="contact-corners">
@@ -653,7 +674,7 @@ const home = head({ title: site.seo.title, description: site.seo.description, ur
     <h3 class="h-head" data-reveal>${esc(site.commercial.title)}</h3>
     <p data-reveal>${esc(site.commercial.text)}</p>
     <div class="link-row" data-reveal>
-      <a href="#contact" class="btn btn-light" data-enquiry="Advert / promo film">${esc(site.commercial.link_text)}</a>
+      <a href="/video-production-derbyshire/" class="btn btn-light">${esc(site.commercial.link_text)}</a>
       ${moreLink('video-production-derbyshire', 'Video production')}
     </div>
   </div>
@@ -727,7 +748,7 @@ function landing(p) {
   const others = landingPages.filter((x) => x.slug !== p.slug);
   const enquiry = isCommercial ? 'Advert / promo film' : 'Wedding';
 
-  return head({ title: p.seo_title, description: p.seo_description, url, image: p.hero_image, graph, preload: null })
+  return head({ title: p.seo_title, description: p.seo_description, url, image: p.hero_image, graph, preload: null, noRibbon: isCommercial })
   + topbar('/') + `
 <main id="main">
 
@@ -741,6 +762,15 @@ function landing(p) {
   <figure class="phero-pic" data-hero-pic>${pic(p.hero_image, p.hero_alt, { sizes: '(max-width: 760px) 100vw, 50vw', eager: true })}</figure>
 </section>
 
+${p.showreel ? `<section class="reel" aria-label="Showreel">
+  <figure class="reel-frame" data-reveal>
+    <video class="reel-video" controls playsinline preload="none" poster="${esc(p.showreel.poster)}" width="1920" height="1080">
+      <source src="${esc(p.showreel.video)}" type="video/mp4">
+    </video>
+    ${p.showreel.caption ? `<figcaption>${esc(p.showreel.caption)}</figcaption>` : ''}
+  </figure>
+</section>` : ''}
+
 <section class="story" aria-label="${esc(p.nav_label || p.h1)}">
   ${(p.intro || []).slice(1).map((x) => `<p class="story-lead" data-reveal>${esc(x)}</p>`).join('\n  ')}
   ${(p.sections || []).map((s) => `<div class="story-row">
@@ -749,12 +779,40 @@ function landing(p) {
   </div>`).join('\n  ')}
 </section>
 
+${p.services && p.services.length ? `<section class="svc" aria-labelledby="svc-title">
+  <h2 class="h-display" id="svc-title">${emLast(p.services_title || 'What we make', 2)}</h2>
+  <ul class="svc-grid" role="list">
+    ${p.services.map((x) => `<li class="svc-item" data-reveal><h3 class="h-head">${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.for ? `<p class="svc-for">${esc(x.for)}</p>` : ''}</li>`).join('\n    ')}
+  </ul>
+</section>` : ''}
+
 ${pFilms.length ? `<section class="films films--page" id="films" aria-labelledby="films-title">
   <div class="films-head"><h2 class="h-display" id="films-title">Our <em data-type>films</em><span class="sr">: ${esc((p.nav_label || '').toLowerCase())} in Derbyshire</span></h2></div>
   ${isCommercial ? filmIndex(pFilms) : chapters(pFilms.slice(0, 4))}
 </section>` : ''}
 
-${pFilms.length ? editBlock() : ''}
+${pFilms.length && !isCommercial ? editBlock() : ''}
+
+${p.packages && p.packages.length ? `<section class="packs" id="packages" aria-labelledby="packs-title">
+  <h2 class="h-display" id="packs-title">${emLast(p.packages_title || 'Ways to work with us', 2)}</h2>
+  ${p.packages_intro ? `<p class="packs-intro" data-reveal>${esc(p.packages_intro)}</p>` : ''}
+  <ol class="packs-grid" role="list">
+    ${p.packages.map((x) => `<li class="pack${x.highlight ? ' is-hi' : ''}" data-reveal>
+      ${x.highlight ? '<span class="pack-tag">Most asked for</span>' : ''}
+      <h3 class="h-head">${esc(x.name)}</h3>
+      <p class="pack-sum">${esc(x.summary)}</p>
+      <ul class="pack-list">${(x.includes || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      <a href="#contact" class="btn ${x.highlight ? 'btn-accent' : 'btn-line'}" data-need="${esc(x.need || '')}">Get a quote</a>
+    </li>`).join('\n    ')}
+  </ol>
+</section>` : ''}
+
+${p.process && p.process.length ? `<section class="booking booking--biz" aria-labelledby="process-title">
+  <h2 class="h-display" id="process-title">${emLast(p.process_title || 'How it works', 2)}</h2>
+  <ol class="steps">
+    ${p.process.map((st) => `<li class="step" data-reveal><h3 class="h-head">${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join('\n    ')}
+  </ol>
+</section>` : ''}
 
 ${pPhotos.length ? `<section class="photos" id="photos" aria-labelledby="photos-title">
   <h2 class="h-display" id="photos-title">In <em data-type>photographs</em><span class="sr">: ${isCommercial ? 'commercial and product photography' : 'wedding photography'} in Derbyshire</span></h2>
@@ -781,7 +839,7 @@ ${others.length ? `<section class="related related--grouped" aria-labelledby="re
   </div>
 </section>` : ''}
 
-${contactAndFooter(enquiry)}` + dialogsAndScripts();
+${contactAndFooter(enquiry, isCommercial)}` + dialogsAndScripts();
 }
 
 // ---------- film pages: one page per film, with the film itself as the main content ----------
@@ -814,7 +872,7 @@ function filmPage(f) {
     { ...videoSchema(f), '@id': url + '#video', url, embedUrl: url, ...(where ? { contentLocation: { '@type': 'Place', name: where } } : {}) },
   ];
   const story = paras(f.story);
-  return head({ title, description, url, image: f.poster, graph, preload: null, ogType: 'video.other', video: f.video })
+  return head({ title, description, url, image: f.poster, graph, preload: null, ogType: 'video.other', video: f.video, noRibbon: isCommercial })
   + topbar('/') + `
 <main id="main">
 

@@ -1753,3 +1753,31 @@ body:has(.ribbon) .skip-link:focus { top: 48px; }
 @media (max-width: 760px) { .offer-clock { margin-left: 0; width: 100%; text-align: center; } }
 
 /* taste-skill-ignore-end */
+
+/* ---------- business page: showreel, services, packages ---------- */
+.reel { position: relative; z-index: 1; padding: clamp(56px, 7vw, 104px) var(--m) clamp(64px, 8vw, 120px); }
+.reel-frame { margin: 0; }
+.reel-video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #121110; border-radius: 4px; }
+.reel-frame figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--on-night-soft); }
+.svc { padding: var(--gap) var(--m) 0; }
+.svc-grid { list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) var(--g); }
+.svc-item { display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(241,230,212,.14); }
+.svc-item p { max-width: 38ch; }
+.svc-for { font-size: var(--fs-small); color: #D9A88A; }
+.packs { padding: var(--gap) var(--m) 0; }
+.packs-intro { margin-top: 24px; font-size: var(--fs-lead); line-height: 1.4; max-width: 44ch; color: var(--on-night-soft); }
+.packs-grid { list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); align-items: stretch; }
+.pack { position: relative; display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 3vw, 44px); background: rgba(241,230,212,.035); border: 1px solid rgba(241,230,212,.10); border-radius: 6px; }
+.pack.is-hi { background: linear-gradient(160deg, rgba(142,88,64,.30), rgba(110,65,46,.12)); border-color: rgba(217,168,138,.35); }
+.pack.is-hi .pack-sum, .pack.is-hi .pack-list { color: var(--on-night-soft); }
+.pack-tag { align-self: flex-start; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #D9A88A; }
+.pack-sum { font-size: var(--fs-lead); line-height: 1.35; color: var(--on-night-soft); }
+.pack-list { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 10px; color: var(--on-night-soft); }
+.pack-list li { padding-left: 22px; position: relative; }
+.pack-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 1px; background: currentColor; opacity: .7; }
+.pack .btn { margin-top: auto; align-self: flex-start; }
+.btn-line { border: 1px solid currentColor; background: transparent; }
+.booking--biz { padding-top: var(--gap); }
+@media (max-width: 900px) {
+  .svc-grid, .packs-grid { grid-template-columns: 1fr; }
+}

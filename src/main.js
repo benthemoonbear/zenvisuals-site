@@ -653,6 +653,16 @@
     });
   });
 
+  // ---------- business packages pre-select "What do you need?" ----------
+  const need = document.querySelector('select[name="need"]');
+  document.querySelectorAll('[data-need]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (!need || !a.dataset.need) return;
+      const opt = [...need.options].find((o) => o.value === a.dataset.need);
+      if (opt) need.value = opt.value;
+    });
+  });
+
   // ---------- the enquiry form carries the estimate from the price card ----------
   const calc = document.querySelector('[data-calc]');
   if (calc) {
