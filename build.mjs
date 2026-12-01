@@ -26,6 +26,8 @@ const pagesDir = join(ROOT, 'content', 'pages');
 const landingPages = existsSync(pagesDir)
   ? readdirSync(pagesDir).filter((f) => f.endsWith('.json')).sort().map((f) => load('pages/' + f)).filter((p) => p.slug)
   : [];
+// the business showreel (set on the video production page) is also played from the homepage
+const bizReel = (landingPages.find((p) => p.showreel) || {}).showreel || null;
 
 // ---------- helpers ----------
 const esc = (s = '') => String(s)
@@ -628,7 +630,7 @@ const home = head({ title: site.seo.title, description: site.seo.description, ur
   <div class="hero-copy">
     <h1 class="hero-title" data-load style="--d:1900ms"><span data-type-now data-type-delay="2200">${esc(site.hero.tagline)}</span></h1>
     <p class="hero-sub" data-load style="--d:2050ms">Zuzia and Ben, based in ${esc(c.town || 'Derbyshire')}, behind the camera since 2014.</p>
-    <button type="button" class="btn btn-light hero-play" data-load style="--d:2200ms" ${filmAttrs(featured)}>${playIcon(11)}${esc(site.hero.button_text)}</button>
+    <button type="button" class="btn btn-light hero-play" data-load style="--d:2200ms" ${filmAttrs(site.hero.film || featured)}>${playIcon(11)}${esc(site.hero.button_text)}</button>
   </div>
   <div class="hero-mark" data-hero-mark>${heroLogo()}</div>
   <div class="curtain curtain-top" aria-hidden="true"></div>
@@ -669,12 +671,19 @@ const home = head({ title: site.seo.title, description: site.seo.description, ur
   </div>
   ${chapters(chapterFilms)}
   <div class="index-head"><h3 class="h-head" data-reveal>Films for <em>businesses</em></h3></div>
+  ${bizReel ? `<button type="button" class="reel-tile" data-reveal ${filmAttrs({ video: bizReel.video, title: 'Business showreel', poster: bizReel.poster })} aria-label="Play our business showreel">
+    ${pic(bizReel.tile || bizReel.poster, '', { sizes: '(max-width: 760px) 100vw, 88vw' })}
+    <span class="reel-tile-shade" aria-hidden="true"></span>
+    <span class="reel-tile-copy"><span class="reel-tile-kicker">Business showreel</span><span class="reel-tile-title">Brand films, adverts <em>&amp; social content</em></span></span>
+    <span class="reel-tile-play" aria-hidden="true">${playIcon(16)}<span>Watch the showreel</span></span>
+  </button>` : ''}
   ${filmIndex(otherFilms)}
   <div class="commercial" id="commercial">
     <h3 class="h-head" data-reveal>${esc(site.commercial.title)}</h3>
     <p data-reveal>${esc(site.commercial.text)}</p>
     <div class="link-row" data-reveal>
       <a href="/video-production-derbyshire/" class="btn btn-light">${esc(site.commercial.link_text)}</a>
+      ${bizReel ? `<button type="button" class="btn btn-line" ${filmAttrs({ video: bizReel.video, title: 'Business showreel', poster: bizReel.poster })}>${playIcon(11)}Watch the showreel</button>` : ''}
       ${moreLink('video-production-derbyshire', 'Video production')}
     </div>
   </div>

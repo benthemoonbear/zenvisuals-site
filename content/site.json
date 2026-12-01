@@ -6,10 +6,15 @@
   },
   "hero": {
     "tagline": "Wedding photographers & videographers in Derbyshire",
-    "reel": "/media/films/reel-weddings.mp4",
-    "reel_poster": "/media/photos/reel-weddings-poster.jpg",
-    "button_text": "Watch a film",
-    "reel_mobile": "/media/films/reel-weddings-mobile.mp4"
+    "reel": "/media/films/reel-weddings-moment.mp4",
+    "reel_poster": "/media/photos/reel-weddings-moment-poster.jpg",
+    "button_text": "Watch the film",
+    "reel_mobile": "/media/films/reel-weddings-moment-mobile.mp4",
+    "film": {
+      "video": "/media/films/zen-visuals-moment.mp4",
+      "title": "Moment",
+      "poster": "/media/photos/reel-weddings-moment-poster.jpg"
+    }
   },
   "weddings": {
     "title": "Weddings",

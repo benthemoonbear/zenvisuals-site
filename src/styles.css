@@ -1781,3 +1781,25 @@ body:has(.ribbon) .skip-link:focus { top: 48px; }
 @media (max-width: 900px) {
   .svc-grid, .packs-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- homepage: business showreel tile ---------- */
+.reel-tile { position: relative; display: block; width: 100%; margin: clamp(32px, 4vw, 56px) 0 clamp(48px, 6vw, 88px); padding: 0; border: 0; border-radius: 6px; overflow: hidden;
+  aspect-ratio: 2.4 / 1; background: #121110; color: var(--on-night); cursor: pointer; text-align: left; isolation: isolate; text-decoration: none; }
+.reel-tile * { text-decoration: none; }
+.reel-tile picture, .reel-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.reel-tile-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,17,16,.05) 30%, rgba(18,17,16,.78) 100%), radial-gradient(60% 60% at 85% 100%, rgba(201,150,122,.22), transparent 70%); }
+.reel-tile-copy { position: absolute; left: clamp(20px, 4vw, 56px); bottom: clamp(20px, 4vw, 52px); display: grid; gap: 10px; max-width: 70%; }
+.reel-tile-kicker { font: 500 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: #E2C2A8; }
+.reel-tile-title { font-family: var(--serif); font-size: clamp(28px, 4.2vw, 64px); line-height: 1; text-shadow: 0 0 .6em rgba(241,230,212,.2); }
+.reel-tile-play { position: absolute; right: clamp(20px, 4vw, 52px); bottom: clamp(20px, 4vw, 52px); display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 22px 14px 18px; border-radius: 40px; background: rgba(241,230,212,.12); border: 1px solid rgba(241,230,212,.35);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 15px/1 var(--sans); box-shadow: 0 0 30px rgba(241,230,212,.08); transition: background .4s, transform .4s; }
+.reel-tile:hover img, .reel-tile:focus-visible img { transform: scale(1.03); filter: brightness(1.06); }
+.reel-tile:hover .reel-tile-play, .reel-tile:focus-visible .reel-tile-play { background: rgba(241,230,212,.22); transform: translateY(-2px); }
+.reel-tile:focus-visible { outline: 2px solid var(--on-night); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .reel-tile { aspect-ratio: 4 / 3; }
+  .reel-tile-copy { max-width: 100%; bottom: 84px; }
+  .reel-tile-play { left: 20px; right: auto; padding: 12px 18px 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .reel-tile img { transition: none; } }
